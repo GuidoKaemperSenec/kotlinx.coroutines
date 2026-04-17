@@ -16,7 +16,7 @@ public actual object Dispatchers {
     public actual val Default: CoroutineDispatcher = DefaultScheduler
 
     @JvmStatic
-    public actual val Main: MainCoroutineDispatcher get() = MainDispatcherLoader.dispatcher
+    public actual val Main: MainCoroutineDispatcher get() = MainDispatcherLoader.dispatcher.getOrThrow()
 
     @JvmStatic
     public actual val Unconfined: CoroutineDispatcher = kotlinx.coroutines.Unconfined

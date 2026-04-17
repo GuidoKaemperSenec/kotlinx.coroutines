@@ -12,13 +12,13 @@ internal actual val DefaultDelay: Delay = initializeDefaultDelay()
 private fun initializeDefaultDelay(): Delay {
     // Opt-out flag
     if (!defaultMainDelayOptIn) return DefaultExecutor
-    val main = Dispatchers.Main
+    val main = MainDispatcherLoader.dispatcher.getOrNull()
     /*
      * When we already are working with UI and Main threads, it makes
      * no sense to create a separate thread with timer that cannot be controller
      * by the UI runtime.
      */
-    return if (main.isMissing() || main !is Delay) DefaultExecutor else main
+    return if (main == null || main !is Delay) DefaultExecutor else main
 }
 
 @Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN")
