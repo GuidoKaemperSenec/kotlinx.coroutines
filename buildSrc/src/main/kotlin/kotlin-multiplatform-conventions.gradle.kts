@@ -48,6 +48,9 @@ kotlin {
         androidNativeX64()
         mingwX64()
         watchosDeviceArm64()
+        // Deprecated but still needed for HEMS ARM32 device target
+        @Suppress("DEPRECATION")
+        linuxArm32Hfp()
     }
     js {
         moduleName = project.name
